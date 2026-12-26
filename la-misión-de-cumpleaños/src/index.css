@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-pixel: "Press Start 2P", "Courier New", ui-monospace, monospace;
+    --font-rpg: "VT323", "Courier New", ui-monospace, monospace;
+  }
+
+  html,
+  body {
+    font-family: var(--font-pixel);
+    background-color: #090d1f;
+    color: #f4f7ff;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+}
+
+.font-rpg {
+  font-family: var(--font-rpg);
+}
+
+.pixelated {
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+
+/* Crisp stepped pixel-art borders with no blur */
+.pixel-box {
+  box-shadow:
+    inset -3px -3px 0 0 #182346,
+    inset 3px 3px 0 0 #4d67a8,
+    0 0 0 3px #050814,
+    0 6px 0 3px #03050d;
+}
+
+.pixel-box-gold {
+  box-shadow:
+    inset -3px -3px 0 0 #a36a00,
+    inset 3px 3px 0 0 #ffe784,
+    0 0 0 3px #1e1300,
+    0 6px 0 3px #0d0800;
+}
+
+.pixel-btn {
+  transition: transform 90ms steps(2), filter 90ms ease;
+  box-shadow:
+    inset -3px -3px 0 0 rgba(0, 0, 0, 0.35),
+    inset 3px 3px 0 0 rgba(255, 255, 255, 0.35),
+    0 0 0 3px #050814,
+    0 4px 0 3px #03050d;
+}
+
+.pixel-btn:hover {
+  filter: brightness(1.08);
+}
+
+.pixel-btn:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset -2px -2px 0 0 rgba(0, 0, 0, 0.35),
+    inset 2px 2px 0 0 rgba(255, 255, 255, 0.25),
+    0 0 0 3px #050814,
+    0 1px 0 3px #03050d;
+}
+
+.pixel-scroll {
+  background: #f9eed4;
+  color: #2b1d12;
+  box-shadow:
+    inset 0 0 0 4px #c79a4b,
+    inset 0 0 0 8px #f1dfa9,
+    0 0 0 4px #452811,
+    0 10px 0 4px rgba(3, 5, 13, 0.65);
+}
+
+.scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 3px,
+    rgba(0, 0, 0, 0.14) 3px,
+    rgba(0, 0, 0, 0.14) 4px
+  );
+  pointer-events: none;
+}
+
+@keyframes retro-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0.28;
+  }
+}
+
+.animate-retro-blink {
+  animation: retro-blink 1s step-end infinite;
+}
+
+@keyframes pixel-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-pixel-float {
+  animation: pixel-float 1.8s ease-in-out infinite;
+}
+
+@keyframes pixel-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+.animate-pixel-shake {
+  animation: pixel-shake 320ms steps(4);
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.86) translateY(10px);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-pop-in {
+  animation: pop-in 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-retro-blink,
+  .animate-pixel-float,
+  .animate-pixel-shake,
+  .animate-pop-in {
+    animation: none;
+  }
+}
